@@ -1,0 +1,191 @@
+.petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.final {
+  overflow: hidden;
+}
+.final__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.final__portrait-wrap {
+  position: relative;
+  /* phone: sized by screen height — scaled, never cropped */
+  width: min(60vw, 280px, 22vh);
+  width: min(60vw, 280px, 22dvh);
+  margin-top: 18px;
+}
+.final__halo {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 175%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  opacity: 0.5;
+}
+.final__frame {
+  position: relative;
+  z-index: 1;
+}
+.final__flora {
+  position: absolute;
+  z-index: 2;
+  bottom: -20px;
+  width: clamp(86px, 13vw, 130px);
+}
+.final__flora--l {
+  left: -46px;
+  transform: scaleY(-1);
+}
+.final__flora--r {
+  right: -46px;
+  transform: scale(-1, -1);
+}
+
+.final__diyas {
+  display: flex;
+  gap: clamp(2px, 1.5vw, 16px);
+  align-items: flex-end;
+  margin-top: 16px;
+}
+.final__diya-slot {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 56px;
+  padding: 0 2px;
+}
+.final__diya-slot:nth-child(odd) {
+  padding-bottom: 6px;
+}
+.final__diya {
+  width: clamp(36px, 8vw, 48px);
+}
+.final__diya-hint {
+  margin-top: 6px;
+  min-height: 1.6em;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--gold-text);
+}
+[data-lang='bn'] .final__diya-hint {
+  font-style: normal;
+  font-size: 15px;
+}
+
+/* Petals scattered from a tap */
+.final__bursts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* behind the page content, so petals never pass over the couple's photograph */
+  z-index: 0;
+}
+.final__burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.final__burst-petal {
+  position: absolute;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  height: calc(var(--size) * 1.3);
+  border-radius: 80% 0 80% 0;
+  background: var(--petal);
+  opacity: 0;
+  animation: petal-burst 1.8s var(--ease-out) forwards;
+}
+@keyframes petal-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot));
+  }
+}
+
+.final__names {
+  margin-top: 8px;
+  font-style: italic;
+}
+[data-lang='bn'] .final__names {
+  font-style: normal;
+}
+.final__date {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--sindoor);
+}
+[data-lang='bn'] .final__date {
+  font-family: var(--font-bengali);
+  font-size: calc(var(--step-2) * 0.82);
+  letter-spacing: 0;
+}
+.final__divider {
+  width: min(240px, 60vw);
+  margin: 10px 0;
+}
+.final__blessing {
+  max-width: 40ch;
+}
+.final__blessing2 {
+  margin-top: 12px;
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  color: var(--maroon);
+}
+[data-lang='bn'] .final__blessing2 {
+  font-family: var(--font-bengali);
+  font-size: 1.05rem;
+}
+.final__sign {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.final__sender {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-2);
+  color: var(--maroon);
+}
+
+/* Larger screens */
+@media (min-width: 861px) {
+  .final__portrait-wrap {
+    width: min(60vw, 280px);
+  }
+  .final__diyas {
+    margin-top: 22px;
+  }
+  .final__names {
+    margin-top: 16px;
+  }
+  .final__divider {
+    margin: 16px 0;
+  }
+}

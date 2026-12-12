@@ -1,0 +1,152 @@
+.schedule__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(24px, 4vh, 44px);
+}
+.schedule__bn {
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+}
+.schedule__divider {
+  width: min(240px, 60vw);
+  margin-top: 14px;
+}
+
+/* Details coming soon */
+.schedule__soon {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 48px) clamp(22px, 5vw, 52px);
+  text-align: center;
+}
+.schedule__diyas {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.schedule__diya {
+  width: 54px;
+}
+.schedule__lotus {
+  width: 62px;
+  margin-bottom: 6px;
+}
+.schedule__soon-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--step-3) * var(--display-scale));
+  line-height: var(--display-leading);
+  color: var(--sindoor);
+}
+[data-lang='bn'] .schedule__soon-title {
+  font-family: var(--font-bengali);
+  font-style: normal;
+}
+.schedule__soon-text {
+  margin: 12px auto 0;
+  max-width: 40ch;
+  color: var(--ink-soft);
+}
+.schedule__anchor {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--gold-line);
+}
+.schedule__anchor-date {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  color: var(--maroon);
+}
+[data-lang='bn'] .schedule__anchor-date {
+  font-family: var(--font-bengali);
+  font-size: calc(var(--step-2) * 0.8);
+}
+.schedule__anchor-day {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.schedule__anchor-venue {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--ink-soft);
+}
+
+/* Timeline (shown once events are confirmed) */
+.timeline {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 22px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 27px;
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, var(--gold) 0 5px, transparent 5px 10px);
+}
+.timeline__item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.timeline__marker {
+  position: relative;
+  width: 56px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--ivory);
+}
+.timeline__card {
+  padding: 22px 24px;
+}
+.timeline__name {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  color: var(--maroon);
+  line-height: 1.2;
+}
+[data-lang='bn'] .timeline__name {
+  font-family: var(--font-bengali);
+  font-size: calc(var(--step-2) * 0.82);
+}
+.timeline__native {
+  font-family: var(--font-bengali);
+  color: var(--sindoor);
+  font-size: 15px;
+}
+.timeline__meta {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline__meta li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.timeline__meta svg {
+  width: 17px;
+  height: 17px;
+  color: var(--gold-text);
+  flex-shrink: 0;
+}
+.timeline__desc {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}

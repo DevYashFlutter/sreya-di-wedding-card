@@ -1,0 +1,44 @@
+/* Self-hosted, subset fonts (SIL Open Font License — see src/assets/fonts/OFL-*.txt).
+   Variable weights are kept, so one file serves every weight in its range.
+   Each face only downloads when text that needs it is on screen. */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond.woff') format('woff');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20B9, U+2122;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond-italic.woff') format('woff');
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20B9, U+2122;
+}
+@font-face {
+  font-family: 'Noto Serif Bengali';
+  src: url('../assets/fonts/noto-serif-bengali.woff') format('woff');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter.woff') format('woff');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20B9, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Caveat';
+  src: url('../assets/fonts/caveat.woff') format('woff');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2026;
+}

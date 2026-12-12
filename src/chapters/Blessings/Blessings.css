@@ -1,0 +1,125 @@
+.bless-card__form {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+/* Handwritten note on ruled paper */
+.bless-card__paper {
+  width: 100%;
+  min-height: 210px;
+  padding: 6px 16px 10px;
+  border: 1px solid rgba(185, 149, 85, 0.8);
+  border-radius: 10px;
+  resize: vertical;
+  font-family: var(--font-hand);
+  font-size: 23px;
+  line-height: 34px;
+  color: #4a2b58;
+  background-color: #fffdf6;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 33px,
+    rgba(185, 149, 85, 0.35) 33px,
+    rgba(185, 149, 85, 0.35) 34px
+  );
+  background-attachment: local;
+  background-position: 0 6px;
+}
+[data-lang='bn'] .bless-card__paper {
+  font-family: var(--font-bengali);
+  font-size: 17px;
+}
+.bless-card__paper::placeholder {
+  color: #8f7a86;
+}
+.bless-card__paper:focus {
+  outline: none;
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(165, 43, 50, 0.16);
+}
+.bless-card__paper[aria-invalid='true'] {
+  border-color: var(--sindoor);
+}
+.bless-card__count {
+  text-align: right;
+}
+.bless-card__from {
+  font-family: var(--font-hand);
+  font-size: 22px;
+}
+[data-lang='bn'] .bless-card__from {
+  font-family: var(--font-bengali);
+  font-size: 16px;
+}
+.bless-card__send {
+  width: 100%;
+}
+.bless-card__thanks {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--rose-wash);
+  color: var(--maroon);
+}
+.bless-card__thanks svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--sindoor);
+  fill: var(--sindoor);
+}
+
+.bless-wall {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--gold-line);
+}
+.bless-wall__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  text-align: center;
+}
+[data-lang='bn'] .bless-wall__title {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.bless-wall ul {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-wall__note {
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #fffaf0;
+  border: 1px solid var(--beige);
+  transform: rotate(-0.4deg);
+}
+.bless-wall__note:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+.bless-wall__msg {
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.35;
+  color: #4a2b58;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bless-wall__from {
+  margin-top: 4px;
+  font-family: var(--font-hand);
+  font-size: 19px;
+  color: var(--maroon);
+  text-align: right;
+}

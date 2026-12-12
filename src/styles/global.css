@@ -1,0 +1,568 @@
+@import './fonts.css';
+@import './designTokens.css';
+@import './animations.css';
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: var(--body-leading);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+a {
+  color: var(--sindoor);
+}
+:focus-visible {
+  outline: 2px solid var(--sindoor);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Bengali text everywhere gets its own face and generous leading. */
+:lang(bn),
+[data-lang='bn'] body {
+  font-family: var(--font-bengali);
+}
+.bn {
+  font-family: var(--font-bengali);
+  font-style: normal;
+}
+
+/* ── Paper ─────────────────────────────────────────────────── */
+.paper-texture {
+  background-color: var(--ivory);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.18 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── App shell ─────────────────────────────────────────────── */
+.app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  height: calc(var(--topbar-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid rgba(185, 149, 85, 0.35);
+  background: rgba(248, 241, 230, 0.9);
+}
+.topbar__chapter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--gold-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-lang='bn'] .topbar__chapter {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.topbar__chapter-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--maroon);
+}
+/* phones: "Chapter" word hidden to save room; shown from 480px up */
+.topbar__word {
+  display: none;
+}
+@media (min-width: 480px) {
+  .topbar__word {
+    display: inline;
+  }
+}
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.chapter-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+.chapter {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vh, 48px) clamp(16px, 4vw, 48px) clamp(32px, 5vh, 56px);
+}
+.chapter__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.chapter__heading:focus {
+  outline: none;
+}
+
+/* Fixed alpana corners framing every page — continuity between chapters */
+.page-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.page-corners svg {
+  position: absolute;
+  width: clamp(70px, 12vw, 150px);
+  height: auto;
+  opacity: 0.55;
+}
+.page-corners .tl {
+  top: 8px;
+  left: 8px;
+}
+.page-corners .tr {
+  top: 8px;
+  right: 8px;
+  transform: scaleX(-1);
+}
+.page-corners .bl {
+  bottom: 8px;
+  left: 8px;
+  transform: scaleY(-1);
+}
+.page-corners .br {
+  bottom: 8px;
+  right: 8px;
+  transform: scale(-1, -1);
+}
+
+.bottombar {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  min-height: calc(var(--bottombar-h) + env(safe-area-inset-bottom));
+  padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(185, 149, 85, 0.35);
+  background: rgba(248, 241, 230, 0.94);
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-out), background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+[data-lang='bn'] .btn {
+  font-family: var(--font-bengali);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.btn--primary {
+  background: var(--maroon);
+  color: var(--ivory);
+  border-color: var(--maroon);
+  box-shadow: inset 0 0 0 3px var(--maroon), inset 0 0 0 4px rgba(217, 194, 148, 0.75), var(--shadow-soft);
+}
+.btn--primary:hover {
+  background: var(--maroon-deep);
+  border-color: var(--maroon-deep);
+  box-shadow: inset 0 0 0 3px var(--maroon-deep), inset 0 0 0 4px rgba(217, 194, 148, 0.9), var(--shadow-soft);
+}
+.btn--sindoor {
+  background: var(--sindoor);
+  color: #fff8ef;
+  border-color: var(--sindoor);
+  box-shadow: inset 0 0 0 3px var(--sindoor), inset 0 0 0 4px rgba(243, 223, 169, 0.7), var(--shadow-soft);
+}
+.btn--sindoor:hover {
+  background: #8e232a;
+}
+.btn--ghost {
+  background: rgba(251, 246, 238, 0.7);
+  color: var(--maroon);
+  border-color: var(--gold);
+}
+.btn--ghost:hover {
+  background: var(--paper);
+  border-color: var(--maroon);
+}
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(185, 149, 85, 0.6);
+  background: transparent;
+  color: var(--maroon);
+}
+.icon-btn:hover {
+  background: var(--paper);
+}
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.lang-toggle {
+  position: relative;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: var(--paper);
+  color: var(--maroon);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.lang-toggle:hover {
+  border-color: var(--maroon);
+}
+.lang-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+.lang-toggle .bn {
+  font-size: 14.5px;
+}
+
+/* Buttons look compact on phones but keep a full-size invisible tap area. */
+.icon-btn::after,
+.lang-toggle::after,
+.progress__compact::after,
+.scroll-cue::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+/* Tablets and computers: the roomier bars and buttons */
+@media (min-width: 720px) {
+  :root {
+    --topbar-h: 58px;
+    --bottombar-h: 76px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .icon-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+  .lang-toggle {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .lang-toggle svg {
+    width: 17px;
+    height: 17px;
+  }
+  .lang-toggle .bn {
+    font-size: 15px;
+  }
+}
+
+/* ── Typography ────────────────────────────────────────────── */
+.eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+[data-lang='bn'] .eyebrow {
+  font-family: var(--font-bengali);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(var(--step-4) * var(--display-scale));
+  line-height: var(--display-leading);
+  color: var(--maroon);
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(var(--step-3) * var(--display-scale));
+  line-height: var(--display-leading);
+  color: var(--maroon);
+  text-wrap: balance;
+}
+.couple-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--maroon);
+  line-height: 1.05;
+}
+:lang(bn) .couple-name.bn-name {
+  font-style: normal;
+}
+.lead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500; /* Cormorant's 400 strokes are too thin on small screens */
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+[data-lang='bn'] .lead {
+  font-family: var(--font-bengali);
+  font-style: normal;
+  font-size: calc(var(--step-1) * 0.88);
+  line-height: 1.85;
+}
+.bengali-mark {
+  font-family: var(--font-bengali);
+  font-weight: 600;
+  color: var(--sindoor);
+  letter-spacing: 0.02em;
+}
+.amp {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold);
+}
+.muted {
+  color: var(--ink-soft);
+}
+.center {
+  text-align: center;
+}
+
+/* Elegant "not yet known" placeholder */
+.pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border: 1px dashed var(--gold);
+  border-radius: 999px;
+  color: var(--gold-text);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.02em;
+  background: rgba(251, 246, 238, 0.6);
+}
+[data-lang='bn'] .pending {
+  font-family: var(--font-bengali);
+  font-style: normal;
+  font-size: 0.92em;
+}
+
+/* Card surfaces */
+.paper-card {
+  position: relative;
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-paper);
+}
+.paper-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--gold-line);
+  border-radius: calc(var(--radius-md) - 5px);
+  pointer-events: none;
+}
+
+/* ── Forms ─────────────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--maroon);
+}
+.field__label small {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.field__hint {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid rgba(185, 149, 85, 0.8);
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--ink);
+  font-size: 16px; /* prevents iOS zoom */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(165, 43, 50, 0.16);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--sindoor);
+}
+.field__error {
+  font-size: 14px;
+  color: var(--sindoor);
+}
+
+/* ── "Scroll for more" cue (phones, when a chapter is taller than the screen) ── */
+.scroll-cue {
+  position: absolute;
+  z-index: 4;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--paper);
+  color: var(--maroon);
+  box-shadow: var(--shadow-soft);
+  animation: cue-bob 2.4s ease-in-out infinite, fade 0.5s ease both, cue-hide 0.6s ease 6s forwards;
+}
+.scroll-cue svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Small headings above page titles: Bengali script in Bengali mode (styled per
+   chapter); in English they become a small spaced-capitals line instead. */
+:root:not([data-lang='bn']) :is(.announce__bn, .profile__bn, .venue__bn, .schedule__bn) {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}

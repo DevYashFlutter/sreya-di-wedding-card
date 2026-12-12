@@ -1,0 +1,108 @@
+.welcome__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vh, 18px);
+  text-align: center;
+}
+.welcome__bn {
+  font-family: var(--font-bengali);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 7vw, 3.6rem);
+  line-height: 1.35;
+  color: var(--sindoor);
+}
+.welcome__tagline {
+  font-style: italic;
+  margin-top: -6px;
+}
+[data-lang='bn'] .welcome__tagline {
+  font-style: normal;
+}
+.welcome__divider {
+  width: min(260px, 70vw);
+  margin-bottom: clamp(6px, 2vh, 18px);
+}
+.welcome__guest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: -4px;
+}
+.welcome__guest-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+[data-lang='bn'] .welcome__guest-label {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.welcome__guest-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-2);
+  line-height: 1.2;
+  color: var(--maroon);
+  overflow-wrap: anywhere;
+}
+.welcome__envelope {
+  touch-action: pan-x;
+}
+.welcome__hint {
+  margin-top: -2px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+[data-lang='bn'] .welcome__hint {
+  font-size: 15px;
+}
+.welcome__message {
+  max-width: 34ch;
+  margin-top: clamp(10px, 2.5vh, 22px);
+}
+.welcome__cta {
+  margin-top: 4px;
+  min-width: 220px;
+}
+
+.welcome__flora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.welcome__cluster {
+  position: absolute;
+  width: 112px;
+  opacity: 0.85;
+}
+.welcome__cluster--tl {
+  top: -10px;
+  left: -10px;
+}
+.welcome__cluster--br {
+  bottom: -10px;
+  right: -10px;
+  transform: scale(-1, -1);
+}
+
+@media (min-width: 601px) {
+  .welcome__cluster {
+    width: clamp(110px, 22vw, 230px);
+    opacity: 0.95;
+  }
+}
+
+/* While the envelope opens, everything else steps back.
+   (filter, not opacity, so it doesn't fight the entrance animation's fill.) */
+.welcome__fadeable {
+  transition: filter 0.6s ease;
+}
+.welcome__stack[data-state='opening'] .welcome__fadeable {
+  filter: opacity(0);
+}

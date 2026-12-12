@@ -1,0 +1,40 @@
+/* ".nav-btn.btn" so these win over the shared .btn padding in global.css */
+.nav-btn.btn {
+  /* phones: round icon-only buttons */
+  min-height: 46px;
+  height: 46px;
+  width: 46px;
+  min-width: 46px;
+  padding: 0;
+}
+.nav-btn__label {
+  display: none;
+}
+.nav-btn.btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* wider screens: buttons show their label */
+@media (min-width: 480px) {
+  .nav-btn.btn {
+    width: auto;
+    height: auto;
+    min-height: 52px;
+    min-width: 52px;
+    padding: 0 22px;
+  }
+  .nav-btn.btn--ghost {
+    padding-left: 16px;
+  }
+  .nav-btn.btn--primary {
+    padding-right: 16px;
+  }
+  .nav-btn__label {
+    display: inline;
+  }
+  .nav-btn.btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}

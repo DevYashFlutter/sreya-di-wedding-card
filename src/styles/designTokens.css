@@ -1,0 +1,85 @@
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — Traditional Bengali heritage × contemporary luxury
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Primary palette (from the brief) */
+  --ivory: #f8f1e6;
+  --gold: #b99555;
+  --sindoor: #a52b32;
+  --maroon: #63232d;
+
+  /* Secondary palette */
+  --rose: #d8b4ad;
+  --sage: #9ba78d;
+  --beige: #e9ddcc;
+
+  /* Working shades derived from the palette (for legible text and depth) */
+  --gold-text: #82612a; /* gold that passes 4.5:1 on ivory */
+  --gold-soft: #d9c294;
+  --gold-line: rgba(185, 149, 85, 0.55);
+  --maroon-deep: #4a1820;
+  --ink: #3b2226; /* body text on ivory */
+  --ink-soft: #66474a;
+  --paper: #fbf6ee;
+  --rose-wash: #f1e1dc;
+  --sage-deep: #6e7b61;
+  --marigold: #e38b2c;
+  --marigold-light: #f0ab45;
+  --marigold-dark: #c4681a;
+  --jasmine: #fdfbf4;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Noto Serif Bengali', 'Times New Roman', serif;
+  --font-bengali: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+  --font-body: 'Inter', 'Noto Serif Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Noto Serif Bengali', cursive;
+
+  /* Type scale (fluid). The minimums are the phone sizes — body text never
+     drops below 16px so older guests can read comfortably. */
+  --step--1: clamp(0.85rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.1rem, 1rem + 0.45vw, 1.4rem);
+  --step-2: clamp(1.3rem, 1.1rem + 1.1vw, 1.95rem);
+  --step-3: clamp(1.55rem, 1.2rem + 1.9vw, 2.85rem);
+  --step-4: clamp(2rem, 1.5rem + 2.9vw, 4.1rem);
+  --step-5: clamp(2.4rem, 1.8rem + 3.8vw, 5.4rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 18px 40px -24px rgba(74, 24, 32, 0.35),
+    0 2px 6px -2px rgba(74, 24, 32, 0.12);
+  --shadow-soft: 0 10px 30px -18px rgba(74, 24, 32, 0.4);
+
+  /* phone sizes; larger screens restore 58 / 76 in global.css */
+  --topbar-h: 50px;
+  --bottombar-h: 62px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: light;
+}
+
+/* Bengali script sits taller than Cormorant — tune sizes and leading for it. */
+:root[data-lang='bn'] {
+  --display-scale: 0.78;
+  --display-leading: 1.45;
+  --body-leading: 1.85;
+}
+:root:not([data-lang='bn']) {
+  --display-scale: 1;
+  --display-leading: 1.12;
+  --body-leading: 1.65;
+}

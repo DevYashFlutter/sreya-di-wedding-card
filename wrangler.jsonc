@@ -1,0 +1,15 @@
+// Cloudflare settings for the wedding invitation.
+// Cloudflare runs `npm run build:cloudflare`, then `npx wrangler deploy`,
+// which publishes the dist/ folder. The small worker in worker/index.js fills
+// in the site's own address for the WhatsApp link preview.
+{
+  "name": "wedding-card",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // only the page itself passes through the worker; images etc. are served directly
+    "run_worker_first": ["/", "/index.html"]
+  }
+}

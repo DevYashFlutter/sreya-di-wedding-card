@@ -1,0 +1,317 @@
+/* ─────────────────────────────────────────────────────────────
+   Motion — gentle, purposeful, and fully disabled for reduced motion
+   ───────────────────────────────────────────────────────────── */
+
+/* Staggered entrance used across chapters: <div class="rise" style="--d: 200ms"> */
+.rise {
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.fade {
+  animation: fade 1.1s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.bloom {
+  animation: bloom 1.2s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.86) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A single soft gold sheen across a name, once. Uses the text's own colour,
+   so where background-clip:text isn't supported the name simply stays as it is. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .shimmer {
+    background-image: linear-gradient(105deg, currentColor 0 42%, var(--gold-soft) 50%, currentColor 58% 100%);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 1.8s var(--ease-in-out) 1 both;
+    animation-delay: var(--shimmer-delay, 1.5s);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Elegant image reveal — the portrait is uncovered from the bottom up. */
+.image-reveal {
+  animation: image-reveal 1.5s var(--ease-out) both;
+  animation-delay: var(--d, 150ms);
+}
+@keyframes image-reveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.04);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+/* Paper unfolding — chapter 8 letter */
+.unfold {
+  transform-origin: 50% 0;
+  animation: unfold 1.3s var(--ease-out) both;
+  animation-delay: var(--d, 120ms);
+}
+@keyframes unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(-62deg) translateY(-10px);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0);
+  }
+}
+
+/* Lines that draw themselves (family connection) */
+.draw-line {
+  stroke-dasharray: var(--len, 400);
+  stroke-dashoffset: var(--len, 400);
+  animation: draw 1.8s var(--ease-in-out) forwards;
+  animation-delay: var(--d, 300ms);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Slow alpana rotation */
+.slow-spin {
+  animation: slow-spin 90s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Diya flame */
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 2.6s ease-in-out infinite;
+}
+.flame-glow {
+  animation: glow 3.2s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(-1deg);
+  }
+  30% {
+    transform: scale(0.94, 1.06) rotate(2deg);
+  }
+  60% {
+    transform: scale(1.04, 0.95) rotate(-2deg);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Falling petals (chapter 10) */
+.petal {
+  position: absolute;
+  top: -40px;
+  width: var(--size, 14px);
+  height: calc(var(--size, 14px) * 1.35);
+  border-radius: 80% 0 80% 0;
+  background: var(--petal, var(--marigold-light));
+  opacity: 0.85;
+  animation: petal-fall var(--dur, 12s) linear infinite;
+  animation-delay: var(--d, 0s);
+  will-change: transform;
+}
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(var(--sway, 40px), 50vh, 0) rotate(200deg);
+  }
+  92% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 40px) * -0.6), 105vh, 0) rotate(400deg);
+    opacity: 0;
+  }
+}
+
+/* Chapter transitions — a soft page turn around the book's spine.
+   Forward: the page lifts from its right edge and swings left; the next page
+   settles in beneath it. Back: the previous page swings back in from the left. */
+.stage {
+  perspective: 1800px;
+}
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+}
+.stage[data-phase='leaving'] .chapter-scroll {
+  backface-visibility: hidden;
+}
+.stage[data-phase='leaving'][data-direction='forward'] .chapter-scroll {
+  transform-origin: left center;
+  animation: page-turn-forward 0.34s var(--ease-in-out) forwards;
+}
+.stage[data-phase='leaving'][data-direction='back'] .chapter-scroll {
+  transform-origin: right center;
+  animation: page-turn-back 0.34s var(--ease-in-out) forwards;
+}
+.stage[data-phase='leaving']::after {
+  animation: page-shade 0.34s ease forwards;
+}
+.stage[data-phase='leaving'][data-direction='forward']::after {
+  background: linear-gradient(to left, rgba(74, 24, 32, 0.16), rgba(74, 24, 32, 0) 55%);
+}
+.stage[data-phase='leaving'][data-direction='back']::after {
+  background: linear-gradient(to right, rgba(74, 24, 32, 0.16), rgba(74, 24, 32, 0) 55%);
+}
+.stage[data-phase='entering'][data-direction='forward'] .chapter-scroll {
+  animation: page-settle 0.7s var(--ease-out) both;
+}
+.stage[data-phase='entering'][data-direction='back'] .chapter-scroll {
+  transform-origin: left center;
+  animation: page-return 0.7s var(--ease-out) both;
+}
+@keyframes page-turn-forward {
+  to {
+    opacity: 0;
+    transform: rotateY(-28deg) translateX(-4%);
+  }
+}
+@keyframes page-turn-back {
+  to {
+    opacity: 0;
+    transform: rotateY(28deg) translateX(4%);
+  }
+}
+@keyframes page-shade {
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes page-return {
+  from {
+    opacity: 0;
+    transform: rotateY(-22deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* "Scroll for more" cue — bobs gently, then steps out of the way after a few seconds */
+@keyframes cue-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .petal,
+  .slow-spin,
+  .flame,
+  .flame-glow {
+    animation: none !important;
+  }
+  .petal {
+    display: none;
+  }
+  .draw-line {
+    stroke-dashoffset: 0;
+  }
+}

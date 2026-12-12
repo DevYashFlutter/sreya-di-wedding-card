@@ -1,0 +1,158 @@
+.announce__grid {
+  --px: 0;
+  --py: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.announce__figure {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  /* Phone: sized by screen height so the names and the date appear on the first
+     screen. The photo is only scaled — never cropped. */
+  width: min(76vw, 360px, 25vh);
+  width: min(76vw, 360px, 25dvh);
+}
+.announce__frame {
+  position: relative;
+  z-index: 1;
+}
+.announce__flora {
+  position: absolute;
+  z-index: 2;
+  width: 84px;
+  pointer-events: none;
+  transition: transform 0.6s var(--ease-out);
+}
+.announce__flora--tl {
+  top: -18px;
+  left: -30px;
+  transform: translate(calc(var(--px) * -8px), calc(var(--py) * -8px));
+}
+.announce__flora--br {
+  bottom: -18px;
+  right: -30px;
+  transform: translate(calc(var(--px) * 8px), calc(var(--py) * 8px)) scale(-1, -1);
+}
+
+.announce__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.announce__bn {
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  margin-bottom: 6px;
+}
+/* English uses the shared .title size; Bengali is set smaller on phones */
+[data-lang='bn'] .announce__title {
+  font-size: calc(1.6rem * var(--display-scale));
+}
+.announce__divider {
+  width: min(240px, 60vw);
+  margin: 10px 0 8px;
+}
+.announce__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.announce__name {
+  font-size: 1.9rem;
+}
+.announce__amp {
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.announce__date {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--sindoor);
+}
+[data-lang='bn'] .announce__date {
+  font-family: var(--font-bengali);
+  font-size: calc(var(--step-2) * 0.82);
+  letter-spacing: 0;
+}
+.announce__date-line {
+  width: clamp(28px, 6vw, 56px);
+  height: 1px;
+  background: var(--gold);
+}
+.announce__weekday {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  font-weight: 600;
+}
+[data-lang='bn'] .announce__weekday {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.announce__dot {
+  margin: 0 0.6em;
+}
+.announce__countdown {
+  color: var(--sindoor);
+}
+.announce__journey {
+  max-width: 32ch;
+  margin-top: 10px;
+}
+
+/* Larger screens: portrait beside the text */
+@media (min-width: 861px) {
+  .announce__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 72px);
+  }
+  .announce__figure {
+    width: min(100%, 420px);
+  }
+  .announce__flora {
+    width: clamp(110px, 16vw, 170px);
+  }
+  .announce__flora--tl {
+    top: -26px;
+    left: -34px;
+  }
+  .announce__flora--br {
+    bottom: -26px;
+    right: -34px;
+  }
+  .announce__title {
+    max-width: 18ch;
+  }
+  [data-lang='bn'] .announce__title {
+    max-width: 20ch;
+    font-size: calc(var(--step-3) * var(--display-scale));
+  }
+  .announce__divider {
+    margin: 18px 0 14px;
+  }
+  .announce__name {
+    font-size: clamp(2.3rem, 6.2vw, 4rem);
+  }
+  .announce__amp {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+  }
+  .announce__date {
+    margin-top: 20px;
+  }
+  .announce__journey {
+    margin-top: 18px;
+  }
+}
