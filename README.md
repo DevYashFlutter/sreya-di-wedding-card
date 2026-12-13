@@ -163,4 +163,5 @@ tools/build-offline.mjs
 - **Fonts:** Cormorant Garamond, Noto Serif Bengali (with full Bengali conjunct shaping), Inter and Caveat are self-hosted and subset — no third-party font requests.
 - **Accessibility:** one focusable heading per chapter (focus moves on every page turn), real buttons and labels, 44 px+ touch targets, visible focus rings, `lang="bn"` on Bengali text.
 #   s r e y a - d i - w e d d i n g - c a r d  
+ #   s r e y a - d i - w e d d i n g - c a r d  
  
