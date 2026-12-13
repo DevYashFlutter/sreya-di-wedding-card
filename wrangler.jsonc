@@ -3,7 +3,9 @@
 // which publishes the dist/ folder. The small worker in worker/index.js fills
 // in the site's own address for the WhatsApp link preview.
 {
-  "name": "wedding-card",
+  // Bride's-family card. Must differ from the groom's-family site ("wedding-card"),
+  // or deploying would replace that site. Must equal the Cloudflare project name.
+  "name": "sreya-wedding-card",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "assets": {

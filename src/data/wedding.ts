@@ -196,8 +196,8 @@ export const wedding: WeddingConfig = {
   // Bride's-family version of the card (sreya-di-card): Sreya's parents are the hosts.
   sender: { en: 'Mr. Pradip Kumar Mondal & Mrs. Shima Kolay Mondal', bn: 'শ্রী প্রদীপ কুমার মন্ডল ও শ্রীমতি সীমা কোলে মন্ডল' },
   contacts: [
-    { label: { en: 'Mobile', bn: 'মোবাইল' }, phone: '9051915013' },
-    { label: { en: 'Mobile', bn: 'মোবাইল' }, phone: '8902040731' },
+    { label: { en: 'Mobile', bn: 'মোবাইল' }, phone: '9830583014' },
+    { label: { en: 'Mobile', bn: 'মোবাইল' }, phone: '9830470451' },
   ],
 
   // DRAFT for the bride's-family card: the groom's family's printed wording with the two
@@ -220,7 +220,7 @@ export const wedding: WeddingConfig = {
     },
   },
 
-  blessingsWhatsApp: { display: '9051915013', number: '919051915013' },
+  blessingsWhatsApp: { display: '9830583014', number: '919830583014' },
 
   rsvp: {
     deadline: null,
