@@ -162,3 +162,5 @@ tools/build-offline.mjs
 - **Animation & icon libraries:** this build uses CSS animations and a small set of local SVG icons instead of Framer Motion and Lucide React. That keeps the download small for WhatsApp guests; both libraries can be added later without changing the content system.
 - **Fonts:** Cormorant Garamond, Noto Serif Bengali (with full Bengali conjunct shaping), Inter and Caveat are self-hosted and subset — no third-party font requests.
 - **Accessibility:** one focusable heading per chapter (focus moves on every page turn), real buttons and labels, 44 px+ touch targets, visible focus rings, `lang="bn"` on Bengali text.
+#   s r e y a - d i - w e d d i n g - c a r d  
+ 
