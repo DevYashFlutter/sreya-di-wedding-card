@@ -223,7 +223,7 @@ See `REMAINING-DETAILS.md`. In short: optional other family members, and the fin
 
 ## 12. Deployment
 
-**This copy (bride's-family card):** GitHub `DevYashFlutter/sreya-di-wedding-card`, production branch **`main`**, Cloudflare Worker project **`sreya-wedding-card`** (`wrangler.jsonc › name`). Never set the name to `wedding-card`: that is the groom's-family site and deploying would replace it.
+**This copy (bride's-family card):** GitHub `DevYashFlutter/sreya-di-wedding-card`, production branch **`main`**, Cloudflare Worker project **`sreya-di-wedding-card`** (`wrangler.jsonc › name`). Never set the name to `wedding-card`: that is the groom's-family site and deploying would replace it.
 
 **Groom's-family card:** **Cloudflare Workers** (free, no badge), built from GitHub `DevYashFlutter/wedding-card`, production branch **`dadai_card`**.
 - Build command `npm run build:cloudflare`, deploy command `npx wrangler deploy` (settings in `wrangler.jsonc`; its `name` must equal the Cloudflare project name).

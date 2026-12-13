@@ -5,7 +5,7 @@
 {
   // Bride's-family card. Must differ from the groom's-family site ("wedding-card"),
   // or deploying would replace that site. Must equal the Cloudflare project name.
-  "name": "sreya-wedding-card",
+  "name": "sreya-di-wedding-card",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "assets": {
