@@ -58,7 +58,7 @@ export function Envelope({ state, onOpen }: Props) {
           {t('markWelcome')}
         </p>
         <p className="envelope__card-names">
-          {loc(wedding.groom.firstName)} <span className="amp">&amp;</span> {loc(wedding.bride.firstName)}
+          {loc(wedding.bride.firstName)} <span className="amp">&amp;</span> {loc(wedding.groom.firstName)}
         </p>
       </div>
 
@@ -73,8 +73,8 @@ export function Envelope({ state, onOpen }: Props) {
 
       <div className="envelope__address">
         <span className="envelope__eyebrow">{t('welcomeCelebrationOf')}</span>
-        <span className="envelope__names" lang={lang === 'bn' && wedding.groom.fullName.bn ? 'bn' : 'en'}>
-          {loc(wedding.groom.fullName)} <span className="amp">&amp;</span> {loc(wedding.bride.fullName)}
+        <span className="envelope__names" lang={lang === 'bn' && wedding.bride.fullName.bn ? 'bn' : 'en'}>
+          {loc(wedding.bride.fullName)} <span className="amp">&amp;</span> {loc(wedding.groom.fullName)}
         </span>
         <span className="envelope__date">{d.long}</span>
       </div>

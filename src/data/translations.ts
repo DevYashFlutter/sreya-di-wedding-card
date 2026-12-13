@@ -108,7 +108,7 @@ const en = {
   inviteTitle: 'Your Presence Means Everything',
   inviteP1: 'Some occasions become unforgettable because of the people who share them with us.',
   inviteP2:
-    "As {groom} and {bride} prepare to begin one of life's most beautiful journeys, we warmly invite you to join our families in celebrating this special occasion.",
+    "As {bride} and {groom} prepare to begin one of life's most beautiful journeys, we warmly invite you to join our families in celebrating this special occasion.",
   inviteP3:
     'Your presence will bring happiness to our celebration, and your love, blessings and good wishes will remain with the couple as they begin their life together.',
   inviteP4:
@@ -135,7 +135,7 @@ const en = {
 
   // 09 Blessings
   blessTitle: 'Leave a Little Love for the Couple',
-  blessPlaceholder: 'Write your blessings for {groom} & {bride}…',
+  blessPlaceholder: 'Write your blessings for {bride} & {groom}…',
   blessLabel: 'Your blessing',
   blessFrom: 'From',
   blessFromPlaceholder: 'Your name',
@@ -144,7 +144,7 @@ const en = {
   blessNameError: 'Please add your name.',
   blessThanks: 'Thank you for your beautiful words, {name}.',
   blessCount: '{count} characters left',
-  blessWhatsAppMessage: 'Blessings for {groom} & {bride}\n\n{message}\n\n— {name}',
+  blessWhatsAppMessage: 'Blessings for {bride} & {groom}\n\n{message}\n\n— {name}',
   blessWhatsAppNote: 'WhatsApp has opened with your blessing. Please press Send there so it reaches the family.',
 
   // Prototype honesty
@@ -178,7 +178,7 @@ const en = {
   calendarAdd: 'Add to Calendar',
   calendarGoogle: 'Google Calendar',
   calendarFile: 'Apple / other calendar',
-  calendarEventTitle: 'Wedding of {groom} & {bride}',
+  calendarEventTitle: 'Wedding of {bride} & {groom}',
   calendarEventDetails: 'You are warmly invited. Invitation: {url}',
   diyaHint: 'Tap the diyas to light them',
   diyaLabel: 'Light diya {count}',
@@ -276,7 +276,7 @@ const bn: Record<TranslationKey, string> = {
   inviteTitle: 'আপনার উপস্থিতিই আমাদের আনন্দ',
   inviteP1: 'কিছু মুহূর্ত চিরস্মরণীয় হয়ে ওঠে সেই মানুষগুলোর জন্য, যাঁরা সেই আনন্দ আমাদের সঙ্গে ভাগ করে নেন।',
   inviteP2:
-    '{groom} ও {bride} জীবনের সবচেয়ে সুন্দর পথচলাগুলির একটি শুরু করতে চলেছেন। এই শুভ মুহূর্ত উদযাপনে আমাদের দুই পরিবারের সঙ্গে যোগ দিতে আপনাকে আন্তরিক আমন্ত্রণ জানাই।',
+    '{bride} ও {groom} জীবনের সবচেয়ে সুন্দর পথচলাগুলির একটি শুরু করতে চলেছেন। এই শুভ মুহূর্ত উদযাপনে আমাদের দুই পরিবারের সঙ্গে যোগ দিতে আপনাকে আন্তরিক আমন্ত্রণ জানাই।',
   inviteP3:
     'আপনার উপস্থিতি আমাদের আনন্দকে পূর্ণ করবে, আর আপনার ভালোবাসা, আশীর্বাদ ও শুভকামনা নবদম্পতির নতুন জীবনের পথে চিরসঙ্গী হয়ে থাকবে।',
   inviteP4:
@@ -301,7 +301,7 @@ const bn: Record<TranslationKey, string> = {
   rsvpContacts: 'যেকোনো প্রয়োজনে যোগাযোগ করুন',
 
   blessTitle: 'নবদম্পতির জন্য রেখে যান একটু ভালোবাসা',
-  blessPlaceholder: '{groom} ও {bride}-এর জন্য আপনার আশীর্বাদ লিখুন…',
+  blessPlaceholder: '{bride} ও {groom}-এর জন্য আপনার আশীর্বাদ লিখুন…',
   blessLabel: 'আপনার আশীর্বাদ',
   blessFrom: 'প্রেরক',
   blessFromPlaceholder: 'আপনার নাম',
@@ -310,7 +310,7 @@ const bn: Record<TranslationKey, string> = {
   blessNameError: 'অনুগ্রহ করে আপনার নাম লিখুন।',
   blessThanks: 'আপনার সুন্দর কথাগুলির জন্য ধন্যবাদ, {name}।',
   blessCount: 'আরও {count}টি অক্ষর লেখা যাবে',
-  blessWhatsAppMessage: '{groom} ও {bride}-এর জন্য আশীর্বাদ\n\n{message}\n\n— {name}',
+  blessWhatsAppMessage: '{bride} ও {groom}-এর জন্য আশীর্বাদ\n\n{message}\n\n— {name}',
   blessWhatsAppNote: 'আপনার আশীর্বাদ নিয়ে হোয়াটসঅ্যাপ খুলেছে। পরিবারের কাছে পৌঁছে দিতে সেখানে Send বোতামটি টিপুন।',
 
   previewBadge: 'প্রিভিউ',
@@ -340,7 +340,7 @@ const bn: Record<TranslationKey, string> = {
   calendarAdd: 'ক্যালেন্ডারে যোগ করুন',
   calendarGoogle: 'গুগল ক্যালেন্ডার',
   calendarFile: 'অ্যাপল / অন্য ক্যালেন্ডার',
-  calendarEventTitle: 'শুভ বিবাহ: {groom} ও {bride}',
+  calendarEventTitle: 'শুভ বিবাহ: {bride} ও {groom}',
   calendarEventDetails: 'আপনাকে সাদর আমন্ত্রণ। নিমন্ত্রণপত্র: {url}',
   diyaHint: 'প্রদীপগুলি ছুঁয়ে জ্বালিয়ে দিন',
   diyaLabel: '{count} নম্বর প্রদীপ জ্বালান',

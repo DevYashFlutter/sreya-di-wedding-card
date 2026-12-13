@@ -49,7 +49,7 @@ export function FamilyUnion({ reducedMotion }: ChapterProps) {
       </header>
 
       <div className="union__stage">
-        <FamilyCard side="left" family={wedding.groomFamily} labelKey="familiesGroomSide" startDelay={500} />
+        <FamilyCard side="left" family={wedding.brideFamily} labelKey="familiesBrideSide" startDelay={500} />
 
         <div className="union__center">
           <div className="union__vline union__vline--top" aria-hidden="true" />
@@ -73,14 +73,14 @@ export function FamilyUnion({ reducedMotion }: ChapterProps) {
             </div>
           </div>
           <p className="union__couple rise" style={delay(1700)}>
-            <span className="couple-name">{loc(wedding.groom.firstName)}</span>
-            <span className="amp"> &amp; </span>
             <span className="couple-name">{loc(wedding.bride.firstName)}</span>
+            <span className="amp"> &amp; </span>
+            <span className="couple-name">{loc(wedding.groom.firstName)}</span>
           </p>
           <div className="union__vline union__vline--bottom" aria-hidden="true" />
         </div>
 
-        <FamilyCard side="right" family={wedding.brideFamily} labelKey="familiesBrideSide" startDelay={700} />
+        <FamilyCard side="right" family={wedding.groomFamily} labelKey="familiesGroomSide" startDelay={700} />
       </div>
     </ChapterFrame>
   );

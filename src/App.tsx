@@ -29,9 +29,9 @@ interface ChapterEntry {
 const CHAPTERS: ChapterEntry[] = [
   { key: 'ch1', Component: Welcome },
   { key: 'ch2', Component: Announcement },
-  // The groom's page comes before the bride's (family's request).
-  { key: 'ch4', Component: GroomFamily },
+  // Bride's-family card: the bride's page comes before the groom's.
   { key: 'ch3', Component: BrideFamily },
+  { key: 'ch4', Component: GroomFamily },
   // The "Two Families" chapter (chapters/FamilyUnion) was removed at the family's request;
   // its code is kept so it can be added back here if ever wanted.
   { key: 'ch6', Component: WeddingSchedule },

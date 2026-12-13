@@ -193,23 +193,27 @@ export const wedding: WeddingConfig = {
     },
   },
 
-  sender: { en: 'Mr. Tapan Das & Mrs. Maya Das', bn: 'শ্রী তপন দাস ও শ্রীমতি মায়া দাস' },
+  // Bride's-family version of the card (sreya-di-card): Sreya's parents are the hosts.
+  sender: { en: 'Mr. Pradip Kumar Mondal & Mrs. Shima Kolay Mondal', bn: 'শ্রী প্রদীপ কুমার মন্ডল ও শ্রীমতি সীমা কোলে মন্ডল' },
   contacts: [
     { label: { en: 'Mobile', bn: 'মোবাইল' }, phone: '9051915013' },
     { label: { en: 'Mobile', bn: 'মোবাইল' }, phone: '8902040731' },
   ],
 
+  // DRAFT for the bride's-family card: the groom's family's printed wording with the two
+  // families' places exchanged (only confirmed names used; no new place added for the groom's
+  // family). Replace with the bride's family's own printed card when it is supplied.
   invitationLetter: {
     en: {
       greeting: [],
       paragraphs: [
-        'Mr. Tapan Das & Mrs. Maya Das cordially request the pleasure of your gracious presence & blessings on the auspicious occasion of the Wedding Ceremony of our beloved son Tamal with Sreya, daughter of Mr. Pradip Kumar Mondal & Mrs. Shima Kolay Mondal of Haltu, Kasba, on 29th January, 2027 (Friday) evening.',
+        'Mr. Pradip Kumar Mondal & Mrs. Shima Kolay Mondal cordially request the pleasure of your gracious presence & blessings on the auspicious occasion of the Wedding Ceremony of our beloved daughter Sreya with Tamal, son of Mr. Tapan Das & Mrs. Maya Das, on 29th January, 2027 (Friday) evening.',
       ],
     },
     bn: {
       greeting: ['সবিনয় নিবেদন,', 'মহাশয়/মহাশয়া,'],
       paragraphs: [
-        'আগামী ১৪ই মাঘ, ১৪৩৩ (ইং ২৯শে জানুয়ারী, ২০২৭) শুক্রবার আমাদের পুত্র কল্যাণীয় তমাল-এর সহিত কোলকাতা নিবাসী শ্রী প্রদীপ কুমার মন্ডল মহাশয় ও শ্রীমতি সীমা কোলে মন্ডল মহাশয়ার কন্যা কল্যাণীয়া শ্রেয়া-র শুভ পরিণয় সুসম্পন্ন হইবে।',
+        'আগামী ১৪ই মাঘ, ১৪৩৩ (ইং ২৯শে জানুয়ারী, ২০২৭) শুক্রবার আমাদের কন্যা কল্যাণীয়া শ্রেয়া-র সহিত কোলকাতা নিবাসী শ্রী তপন দাস মহাশয় ও শ্রীমতি মায়া দাস মহাশয়ার পুত্র কল্যাণীয় তমাল-এর শুভ পরিণয় সুসম্পন্ন হইবে।',
         'এতদুপলক্ষে উক্ত দিবসে সন্ধ্যায় আপনি/সবান্ধবে আয়োজিত বিবাহ বাসরে উপস্থিত থাকিয়া ও প্রীতিভোজে অংশগ্রহণ করিয়া নবদম্পতিকে আশীর্বাদ দানে বাধিত করিবেন।',
         'পত্রদ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।',
       ],

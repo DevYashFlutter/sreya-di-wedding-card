@@ -125,11 +125,11 @@ export function FinalCelebration({ reducedMotion }: ChapterProps) {
 
         <ChapterHeading id="final" className="display final__names rise" style={delay(900)}>
           <span className="shimmer" style={{ '--shimmer-delay': '1.7s' } as CSSProperties}>
-            {names.groom}
+            {names.bride}
           </span>{' '}
           <span className="amp">&amp;</span>{' '}
           <span className="shimmer" style={{ '--shimmer-delay': '1.9s' } as CSSProperties}>
-            {names.bride}
+            {names.groom}
           </span>
         </ChapterHeading>
         <p className="final__date rise" style={delay(1050)}>

@@ -45,11 +45,11 @@ export function Announcement({ reducedMotion }: ChapterProps) {
 
           <p className="announce__names rise" style={delay(950)}>
             <span className="couple-name announce__name shimmer" style={{ '--shimmer-delay': '1.9s' } as CSSProperties}>
-              {loc(wedding.groom.fullName)}
+              {loc(wedding.bride.fullName)}
             </span>
             <span className="amp announce__amp">&amp;</span>
             <span className="couple-name announce__name shimmer" style={{ '--shimmer-delay': '2.2s' } as CSSProperties}>
-              {loc(wedding.bride.fullName)}
+              {loc(wedding.groom.fullName)}
             </span>
           </p>
 
